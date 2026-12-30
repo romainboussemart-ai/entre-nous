@@ -40,3 +40,11 @@ Application web progressive (PWA) locale pour deux personnes, avec passage de re
 - Les réponses ne sont pas chiffrées dans le fichier JSON. Le dossier iCloud partagé doit donc être réservé à vous deux.
 - Le verrouillage des réponses est une règle d'interface, pas une protection cryptographique : le contenu de la sauvegarde JSON peut être lu avec un éditeur de texte.
 - La catégorie Hot est conçue pour des adultes consentants ; chacun peut passer une question sans avoir à se justifier.
+
+
+## V0.4 — Modes à deux
+- **Duel** : une personne devine la réponse de l’autre, qui révèle ensuite sa vraie réponse.
+- **Pari** : chacun prédit la réponse de l’autre et écrit sa propre réponse ; comparaison après le deuxième passage.
+- **Soirée** : trois questions progressives, de l’insolite à l’intime/Hot.
+- Les parties et réponses sont incluses dans l’export JSON et suivent le même relais entre téléphones.
+- Les sauvegardes V0.3 restent compatibles.
