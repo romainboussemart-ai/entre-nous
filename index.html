@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1eb">
+  <meta name="description" content="Votre petit espace à deux. Questions, réponses et souvenirs.">
+  <title>entre nous. — Notre espace à deux</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="entre nous, accueil">entre nous<span>.</span></a>
+      <button class="profile-pill" id="profileButton" aria-label="Changer de profil">
+        <span class="avatar avatar-small" id="headerAvatar">R</span>
+        <span id="headerProfile">Moi</span>
+        <span class="chevron">⌄</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="view active" id="view-home">
+        <div class="eyebrow" id="todayLabel">VOTRE PETIT RENDEZ-VOUS</div>
+        <div class="hero-heading">
+          <div>
+            <h1>Et si on prenait<br>le temps ?</h1>
+            <p class="subtitle">Un moment à deux, même dans une journée bien remplie.</p>
+          </div>
+          <div class="hero-heart" aria-hidden="true">♡</div>
+        </div>
+
+        <article class="question-card">
+          <div class="card-topline"><span class="tag">QUESTION DU JOUR</span><span class="day-dot">✦</span></div>
+          <h2 id="dailyQuestion">Quel moment de notre histoire aimerais-tu revivre une seconde fois ?</h2>
+          <p class="question-hint" id="dailyHint">Il n'y a pas de bonne réponse. Juste la vôtre.</p>
+          <div class="response-area" id="responseArea">
+            <label for="answerInput" id="answerLabel">Ta réponse</label>
+            <textarea id="answerInput" rows="4" maxlength="2500" placeholder="Écris ce qui te vient…"></textarea>
+            <div class="response-footer"><span id="charCount">0 / 2500</span><button class="primary-button" id="saveAnswer">Valider ma réponse <span>♥</span></button></div>
+          </div>
+          <div class="saved-state hidden" id="savedState"><span class="saved-icon">✓</span><div><strong>Ta réponse est enregistrée.</strong><p id="savedMessage">Le relais est prêt.</p></div></div>
+          <div class="couple-status" id="coupleStatus"></div>
+        </article>
+
+        <div class="section-heading"><div><span class="eyebrow">VOTRE RYTHME</span><h3>Un pas après l'autre</h3></div><span class="sparkle">✧</span></div>
+        <div class="mini-grid">
+          <button class="mini-card" data-go="questions"><span class="mini-icon blush">✎</span><strong>Nos questions</strong><small>À découvrir ensemble</small></button>
+          <button class="mini-card" data-go="history"><span class="mini-icon sage">♡</span><strong>Notre histoire</strong><small>Vos réponses gardées</small></button>
+        </div>
+        <div class="relay-banner"><div class="relay-symbol">⇄</div><div><strong>Le relais, tout simplement</strong><p>Après ton passage, exporte le fichier JSON pour que l'autre puisse continuer.</p></div><button class="text-button" data-go="relay">Voir →</button></div>
+      </section>
+
+      <section class="view" id="view-questions">
+        <div class="eyebrow">POUR SE DÉCOUVRIR ENCORE</div><h1 class="page-title">Nos questions<span>.</span></h1>
+        <p class="subtitle">Des petites portes ouvertes sur vos envies, vos souvenirs et vos idées.</p>
+        <div class="filter-row" id="categoryFilters"></div>
+        <div class="question-list" id="questionList"></div>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="eyebrow">TOUS CES PETITS MORCEAUX DE VOUS</div><h1 class="page-title">Notre histoire<span>.</span></h1>
+        <p class="subtitle">Vos réponses, au fil des jours.</p>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <section class="view" id="view-relay">
+        <div class="eyebrow">VOTRE ESPACE RESTE À VOUS</div><h1 class="page-title">Le relais<span>.</span></h1>
+        <p class="subtitle">Une seule base, deux téléphones, et un petit fichier pour passer la main.</p>
+        <article class="relay-card">
+          <div class="relay-card-icon">⇄</div><h2>À qui le tour ?</h2><p id="turnDescription">Le relais est prêt.</p>
+          <div class="turn-people" id="turnPeople"></div>
+        </article>
+        <div class="action-card"><div class="action-icon export-icon">↓</div><div class="action-copy"><h3>Passer le relais</h3><p>Exporte toutes vos données dans un fichier JSON. Dépose-le dans votre dossier iCloud partagé.</p></div><button class="primary-button full" id="exportButton">Exporter la sauvegarde</button></div>
+        <div class="action-card"><div class="action-icon import-icon">↑</div><div class="action-copy"><h3>Reprendre le relais</h3><p>Importe le dernier fichier reçu. Il remplacera les données locales de ce téléphone.</p></div><label class="secondary-button full file-label" for="importFile">Importer une sauvegarde JSON</label><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+        <div class="backup-note"><span>ⓘ</span><p><strong>Notre règle :</strong> la personne qui termine son passage exporte toujours une nouvelle sauvegarde. L'autre importe ce fichier avant de répondre. Ne travaillez jamais tous les deux sur des versions différentes.</p></div>
+        <div class="settings-card"><div><h3>Vos prénoms</h3><p>Personnalisez les deux profils.</p></div><button class="secondary-button" id="editNames">Modifier</button></div>
+        <div class="settings-card"><div><h3>Réinitialiser l'application</h3><p>Efface les données enregistrées sur ce téléphone.</p></div><button class="danger-button" id="resetButton">Effacer</button></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <button class="nav-item active" data-view="home"><span>⌂</span><small>Accueil</small></button>
+      <button class="nav-item" data-view="questions"><span>✧</span><small>Questions</small></button>
+      <button class="nav-item" data-view="history"><span>♡</span><small>Histoire</small></button>
+      <button class="nav-item" data-view="relay"><span>⇄</span><small>Relais</small></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Fermer">×</button>
+      <div class="eyebrow">ENTRE VOUS</div><h2 id="modalTitle">Changer de profil</h2><p id="modalDescription">Qui utilise l'application maintenant ?</p>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

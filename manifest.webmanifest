@@ -1,0 +1,14 @@
+{
+  "name": "entre nous. — Notre espace à deux",
+  "short_name": "entre nous.",
+  "description": "Votre petit espace à deux : questions, réponses et souvenirs.",
+  "lang": "fr-FR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1eb",
+  "theme_color": "#f6f1eb",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
