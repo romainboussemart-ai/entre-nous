@@ -1,6 +1,14 @@
-# entre nous. — V0.1
+# entre nous. — V0.3
 
 Application web progressive (PWA) locale pour deux personnes, avec passage de relais par export/import JSON.
+
+## Nouveautés V0.3
+- Roulette de questions : tirage au hasard dans toute la bibliothèque ou dans une catégorie choisie.
+- Évite de tirer deux fois de suite la même question.
+- 20 questions dans la catégorie **Hot** : complicité, séduction, envies et intimité, dans un esprit adulte, respectueux et sans obligation.
+- 140 questions au total.
+- La roulette permet de choisir la question tirée comme question du jour.
+- Mise à jour automatique de la bibliothèque sans effacer les réponses ni l'historique.
 
 ## Fonctionnalités
 - Stockage local dans IndexedDB.
@@ -12,12 +20,11 @@ Application web progressive (PWA) locale pour deux personnes, avec passage de re
 - Passage automatique du profil actif à l'autre après export lorsqu'une seule réponse est enregistrée.
 - Cache PWA pour utilisation hors connexion après première visite.
 
-## Mise en ligne gratuite avec GitHub Pages
-1. Créer un dépôt GitHub public ou privé (selon les possibilités Pages du compte).
-2. Ajouter tous les fichiers de ce dossier à la racine du dépôt.
-3. Dans Settings → Pages, choisir Deploy from a branch, branche `main`, dossier `/ (root)`.
-4. Ouvrir l'URL HTTPS fournie sur chaque iPhone dans Safari.
-5. Safari → Partager → Ajouter à l'écran d'accueil.
+## Mise à jour sur GitHub Pages
+1. Décompresser l'archive.
+2. Ouvrir le dossier `entre-nous-v01` et téléverser son contenu à la racine du dépôt GitHub, en remplaçant les anciens fichiers.
+3. Commit les changements sur la branche `main`.
+4. Ouvrir ENTRE NOUS dans Safari et actualiser. Le cache PWA V0.3 est renouvelé automatiquement.
 
 ## Passage de relais
 1. La personne active répond.
@@ -28,8 +35,8 @@ Application web progressive (PWA) locale pour deux personnes, avec passage de re
 
 **Important :** toujours importer le dernier fichier avant de modifier les données. L'import remplace les données locales. Conservez plusieurs sauvegardes datées si vous souhaitez un historique de secours.
 
-## Limites de la V0.1
+## Vie privée et limites
 - Le partage JSON est manuel : pas de synchronisation automatique entre téléphones.
 - Les réponses ne sont pas chiffrées dans le fichier JSON. Le dossier iCloud partagé doit donc être réservé à vous deux.
 - Le verrouillage des réponses est une règle d'interface, pas une protection cryptographique : le contenu de la sauvegarde JSON peut être lu avec un éditeur de texte.
-- Les polices distantes peuvent ne pas être disponibles hors connexion ; les polices système prennent alors le relais.
+- La catégorie Hot est conçue pour des adultes consentants ; chacun peut passer une question sans avoir à se justifier.

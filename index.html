@@ -55,7 +55,21 @@
 
       <section class="view" id="view-questions">
         <div class="eyebrow">POUR SE DÉCOUVRIR ENCORE</div><h1 class="page-title">Nos questions<span>.</span></h1>
-        <p class="subtitle">Des petites portes ouvertes sur vos envies, vos souvenirs et vos idées.</p>
+        <p class="subtitle">Des questions qui font rire, réfléchir, débattre et parfois rougir.</p>
+        <div class="bank-count" id="bankCount">140 questions à explorer · choisis ton terrain de jeu.</div>
+        <section class="roulette-card" aria-label="Roulette de questions">
+          <div class="roulette-kicker">✦ LE HASARD FAIT BIEN LES CHOSES</div>
+          <h2>On tente la roulette ?</h2>
+          <p>Choisissez une ambiance, lancez… et laissez la question vous surprendre.</p>
+          <label for="rouletteCategory">Votre ambiance</label>
+          <select id="rouletteCategory" class="roulette-select"><option value="Toutes">Toutes les ambiances</option></select>
+          <button class="primary-button roulette-spin" id="spinRoulette">🎲 Lancer la roulette</button>
+          <article class="roulette-result hidden" id="rouletteResult" aria-live="polite">
+            <span class="tag" id="rouletteResultCategory">SURPRISE</span>
+            <h3 id="rouletteResultText"></h3>
+            <button class="secondary-button" id="useRouletteQuestion">Choisir cette question</button>
+          </article>
+        </section>
         <div class="filter-row" id="categoryFilters"></div>
         <div class="question-list" id="questionList"></div>
       </section>
